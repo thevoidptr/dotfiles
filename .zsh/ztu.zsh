@@ -7,6 +7,11 @@ mklab() {
   local dir="$1"
   local count="${2:-1}"
 
+  if [[ ! "$count" =~ '^[1-9][0-9]*$' ]]; then
+    echo "Error: number_of_tasks must be a positive integer (got '$count')" >&2
+    return 1
+  fi
+
   mkdir -p "$dir" && cd "$dir" || return 1
   git init -b main >/dev/null
 
