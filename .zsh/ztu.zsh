@@ -7,12 +7,17 @@ mklab() {
   local dir="$1"
   local count="${2:-1}"
 
+  if [[ -e "$dir" ]]; then
+    echo "Error: '$dir' already exists" >&2
+    return 1
+  fi
+
   if [[ ! "$count" =~ '^[1-9][0-9]*$' ]]; then
     echo "Error: number_of_tasks must be a positive integer (got '$count')" >&2
     return 1
   fi
 
-  mkdir -p "$dir" && cd "$dir" || return 1
+  mkdir "$dir" && cd "$dir" || return 1
   git init -b main >/dev/null
 
   cat << 'EOF' > .gitignore
@@ -42,7 +47,7 @@ int main(void) {
 EOF
   else
     for i in {1..$count}; do
-      mkdir -p "task$i"
+      mkdir "task$i"
       echo "add_subdirectory(task$i)" >> CMakeLists.txt
       echo "add_executable(task$i main.c)" > "task$i/CMakeLists.txt"
       cat << 'EOF' > "task$i/main.c"
