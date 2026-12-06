@@ -11,3 +11,4 @@ FirstRun=false
 [Window]
 DynamicTabTitles=true
 Height=70
+KeepOpen=false
