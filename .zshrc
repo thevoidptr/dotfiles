@@ -35,7 +35,7 @@ source "$HOME/.zsh/sd-card.zsh"
 alias full-system-upgrade='sudo xbps-install -Su && flatpak update'
 alias nosleep='xset s off && xset -dpms && echo "Sleep inhibited"'
 alias nosleep-off='xset s on && xset +dpms && echo "Sleep restored"'
-alias git-tree='tree -a -I ".git"'
+alias git-tree='tree -a --gitignore -I .git'
 alias sp='spotify_player'
 alias ff='fastfetch'
 alias cl='clear'
