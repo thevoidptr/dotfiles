@@ -55,3 +55,5 @@ fi
 # Environment
 # ------------------------------------------------------------------------------
 export PATH="$PATH:$HOME/.spicetify"
+
+[[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
