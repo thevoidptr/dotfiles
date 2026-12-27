@@ -122,3 +122,5 @@ alias cl='clear'
 if [[ -z "$TMUX" ]]; then
     fastfetch
 fi
+
+[[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
